@@ -25,13 +25,19 @@ final class AppStore: ObservableObject {
     """
 
     init() {
+        var loadedSettings: AppSettings
         if let data = UserDefaults.standard.data(forKey: "femboycode.settings.v1"),
            let decoded = try? JSONDecoder().decode(AppSettings.self, from: data) {
-            settings = decoded
+            loadedSettings = decoded
         } else {
-            settings = .makeDefault()
+            loadedSettings = .makeDefault()
         }
-        settings.ensureDefaults()
+        loadedSettings.ensureDefaults()
+        if loadedSettings.activeModel.isEmpty {
+            loadedSettings.activeModel = loadedSettings.configs[loadedSettings.activeProvider.rawValue]?.model ?? ""
+        }
+
+        settings = loadedSettings
         chats = Self.loadChats()
         activeChatID = chats.first?.id
 
@@ -42,10 +48,6 @@ final class AppStore: ObservableObject {
             }
         }
         keys = loadedKeys
-
-        if settings.activeModel.isEmpty {
-            settings.activeModel = settings.configs[settings.activeProvider.rawValue]?.model ?? ""
-        }
     }
 
     var activeChat: Chat? {
