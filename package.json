@@ -1,0 +1,36 @@
+{
+  "name": "femboycode",
+  "version": "1.0.0",
+  "description": "FemboyCode — pink AI coding agent for Windows and iOS",
+  "main": "./out/main/index.js",
+  "author": {
+    "name": "Gahaglet",
+    "url": "https://github.com/Gahaglet"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Gahaglet/FemboyCode",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "npm run typecheck && electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "preview": "electron-vite preview",
+    "dist": "npm run build && electron-builder --win nsis portable",
+    "dist:dir": "npm run build && electron-builder --win dir"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "lucide-react": "^1.87.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
+  }
+}

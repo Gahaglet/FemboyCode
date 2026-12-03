@@ -1,0 +1,38 @@
+appId: one.femboycode.FemboyCode
+productName: FemboyCode
+copyright: Copyright © 2026 Gahaglet
+directories:
+  output: release
+  buildResources: build
+files:
+  - out/**/*
+  - package.json
+  - "!**/*.map"
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+asar: true
+win:
+  icon: build/icon.ico
+  requestedExecutionLevel: requireAdministrator
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  artifactName: FemboyCode-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: FemboyCode
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  license: LICENSE
+portable:
+  artifactName: FemboyCode-Portable-${version}.${ext}

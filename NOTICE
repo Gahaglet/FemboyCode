@@ -1,0 +1,19 @@
+FemboyCode
+Copyright (c) 2026 Gahaglet
+
+This product includes software developed by third parties:
+
+- Electron — MIT License — https://github.com/electron/electron
+- React — MIT License — https://github.com/facebook/react
+- React DOM — MIT License — https://github.com/facebook/react
+- react-markdown — MIT License — https://github.com/remarkjs/react-markdown
+- remark-gfm — MIT License — https://github.com/remarkjs/remark-gfm
+- lucide-react — ISC License — https://github.com/lucide-icons/lucide
+- electron-vite — MIT License — https://github.com/alex8088/electron-vite
+- electron-builder — MIT License — https://github.com/electron-userland/electron-builder
+- Vite — MIT License — https://github.com/vitejs/vite
+- TypeScript — Apache-2.0 License — https://github.com/microsoft/TypeScript
+- XcodeGen — MIT License — https://github.com/yonaskolb/XcodeGen
+
+The FemboyCode name, mascot and application icon are project artwork supplied by the
+project author. They are distributed under the same MIT License as the rest of the project.
