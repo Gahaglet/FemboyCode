@@ -39,12 +39,12 @@ enum ProviderID: String, CaseIterable, Codable, Identifiable {
                 name: "SmartAPI",
                 short: "SA",
                 color: "#ff7ab8",
-                description: "Единый API: Claude, GPT, Gemini, DeepSeek и другие модели.",
+                description: "Единый API: Claude 5.5, GPT-6.2, Gemini 4, DeepSeek V4.1, Grok 4.7 и другие модели.",
                 hint: "Ключ начинается с sk-. После вставки нажми «Загрузить модели».",
                 defaultBaseURL: "https://api.smartapi.pro/v1",
                 keyRequired: true,
                 kind: .openAI,
-                presetModels: ["claude-sonnet-4-5", "gpt-5.1", "gemini-3-pro", "deepseek-v3.2"]
+                presetModels: ["claude-opus-5-5", "gpt-6.2-astra", "gemini-4-carbon", "deepseek-v4.1-flash", "grok-4.7"]
             )
         case .openai:
             return ProviderMeta(
@@ -56,31 +56,31 @@ enum ProviderID: String, CaseIterable, Codable, Identifiable {
                 defaultBaseURL: "https://api.openai.com/v1",
                 keyRequired: true,
                 kind: .openAI,
-                presetModels: ["gpt-5.1", "gpt-5-mini", "gpt-4.1"]
+                presetModels: ["gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-sol"]
             )
         case .anthropic:
             return ProviderMeta(
                 name: "Anthropic Claude",
                 short: "Claude",
                 color: "#e8a87c",
-                description: "Claude Sonnet, Opus и Haiku напрямую через Anthropic API.",
+                description: "Claude Opus, Sonnet и Haiku 5.5 напрямую через Anthropic API.",
                 hint: nil,
                 defaultBaseURL: "https://api.anthropic.com/v1",
                 keyRequired: true,
                 kind: .anthropic,
-                presetModels: ["claude-sonnet-4-5-20250929", "claude-opus-4-1-20250805", "claude-haiku-4-5-20251001"]
+                presetModels: ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"]
             )
         case .gemini:
             return ProviderMeta(
                 name: "Google Gemini",
                 short: "Gemini",
                 color: "#8ab4f8",
-                description: "Gemini через Google AI Studio. У бесплатного тарифа есть лимиты.",
+                description: "Gemini 4 Carbon, Neon и Hydrogen через Google AI Studio. У бесплатного тарифа есть лимиты.",
                 hint: "Ключ можно создать бесплатно в Google AI Studio.",
                 defaultBaseURL: "https://generativelanguage.googleapis.com/v1beta",
                 keyRequired: true,
                 kind: .gemini,
-                presetModels: ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"]
+                presetModels: ["gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen", "gemini-3.8-flash"]
             )
         case .openrouter:
             return ProviderMeta(
@@ -92,43 +92,43 @@ enum ProviderID: String, CaseIterable, Codable, Identifiable {
                 defaultBaseURL: "https://openrouter.ai/api/v1",
                 keyRequired: true,
                 kind: .openAI,
-                presetModels: ["anthropic/claude-sonnet-4.5", "openai/gpt-5.1", "google/gemini-3-pro-preview"]
+                presetModels: ["anthropic/claude-opus-5.5", "openai/gpt-6.2-astra", "google/gemini-4-carbon", "deepseek/deepseek-v4.1-flash"]
             )
         case .deepseek:
             return ProviderMeta(
                 name: "DeepSeek",
                 short: "DS",
                 color: "#79c0ff",
-                description: "DeepSeek Chat и Reasoner — дешёвые и мощные модели.",
+                description: "DeepSeek V4.1 Flash и V4 Pro — 1M контекста, дешёвые и мощные модели.",
                 hint: nil,
                 defaultBaseURL: "https://api.deepseek.com/v1",
                 keyRequired: true,
                 kind: .openAI,
-                presetModels: ["deepseek-chat", "deepseek-reasoner"]
+                presetModels: ["deepseek-flash", "deepseek-v4-pro"]
             )
         case .opencode:
             return ProviderMeta(
                 name: "OpenCode Zen",
                 short: "OC",
                 color: "#f0b072",
-                description: "Модели OpenCode Zen. У сервиса бывают бесплатные модели для кодинга.",
+                description: "Claude 5.5, GPT-6.2, Gemini 4 и бесплатные модели для кодинга.",
                 hint: "Ключ OpenCode Zen: opencode.ai/auth. Бесплатные модели видны в списке /models.",
                 defaultBaseURL: "https://opencode.ai/zen/v1",
                 keyRequired: true,
                 kind: .openAI,
-                presetModels: ["grok-code", "code-supernova", "big-pickle"]
+                presetModels: ["deepseek-v4.1-flash-free", "mimo-v2.6-flash-free", "big-pickle", "seaglass-alpha-free", "claude-opus-5-5"]
             )
         case .pollinations:
             return ProviderMeta(
                 name: "Pollinations (free)",
                 short: "Free",
                 color: "#f7d774",
-                description: "Бесплатный OpenAI-совместимый шлюз без ключа. Медленный, но бесплатный.",
+                description: "Бесплатный OpenAI-совместимый шлюз без ключа. Сейчас доступна модель openai-fast.",
                 hint: nil,
                 defaultBaseURL: "https://text.pollinations.ai/openai",
                 keyRequired: false,
                 kind: .openAI,
-                presetModels: ["openai", "openai-fast", "mistral", "qwen-coder"]
+                presetModels: ["openai-fast", "openai"]
             )
         case .ollama:
             return ProviderMeta(
@@ -136,11 +136,11 @@ enum ProviderID: String, CaseIterable, Codable, Identifiable {
                 short: "Local",
                 color: "#a6e3a1",
                 description: "Локальные модели на твоём ПК. Полностью бесплатно и без интернета.",
-                hint: "Сначала запусти Ollama и скачай модель: ollama pull qwen2.5-coder. На iPhone укажи IP компьютера в локальной сети.",
+                hint: "Сначала запусти Ollama и скачай модель: ollama pull qwen3.8. На iPhone укажи IP компьютера в локальной сети.",
                 defaultBaseURL: "http://127.0.0.1:11434/v1",
                 keyRequired: false,
                 kind: .openAI,
-                presetModels: ["llama3.2", "qwen2.5-coder", "deepseek-r1"]
+                presetModels: ["qwen3.8", "gemma4", "glm-5.4", "nemotron-3.5-lightning"]
             )
         case .custom:
             return ProviderMeta(

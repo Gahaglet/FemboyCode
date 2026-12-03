@@ -311,7 +311,7 @@ export function SettingsModal({
                     list={`models-${providerId}`}
                     value={model}
                     onChange={(event) => setModel(event.target.value)}
-                    placeholder="Например, claude-sonnet-4-5"
+                    placeholder="Например, claude-opus-5-5"
                     spellCheck={false}
                   />
                   <datalist id={`models-${providerId}`}>

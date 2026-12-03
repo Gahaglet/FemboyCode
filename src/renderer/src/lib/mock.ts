@@ -32,7 +32,7 @@ function defaultSettings(): PublicSettings {
   const connections = {} as PublicSettings['connections']
   for (const provider of PROVIDERS) {
     const demoModels = provider.id === 'smartapi'
-      ? ['claude-sonnet-4-5', 'gpt-5.1', 'gemini-3-pro', 'deepseek-v3.2']
+      ? ['claude-opus-5-5', 'gpt-6.2-astra', 'gemini-4-carbon', 'deepseek-v4.1-flash']
       : provider.presetModels
     connections[provider.id] = {
       providerId: provider.id,
@@ -45,7 +45,7 @@ function defaultSettings(): PublicSettings {
   }
   return {
     activeProvider: 'smartapi',
-    activeModel: 'claude-sonnet-4-5',
+    activeModel: 'claude-opus-5-5',
     connections,
     agent: {
       autoRun: true,
@@ -54,7 +54,7 @@ function defaultSettings(): PublicSettings {
     },
     theme: 'dark',
     firstRun: false,
-    version: '1.0.0'
+    version: '1.0.1'
   }
 }
 
@@ -115,7 +115,7 @@ function demoChat(): Chat {
     createdAt: now - 120_000,
     updatedAt: now - 50_000,
     providerId: 'smartapi',
-    model: 'claude-sonnet-4-5',
+    model: 'claude-opus-5-5',
     messages: [
       {
         id: 'msg_demo_1',
@@ -129,7 +129,7 @@ function demoChat(): Chat {
         content: 'Сейчас посмотрю. Сначала запущу сборку и найду первую ошибку.',
         createdAt: now - 100_000,
         providerId: 'smartapi',
-        model: 'claude-sonnet-4-5',
+        model: 'claude-opus-5-5',
         toolCalls: [tool1]
       },
       {
@@ -146,7 +146,7 @@ function demoChat(): Chat {
         content: 'Нашёл: в `App.tsx` на строке 42 в `onClick` попадает строка вместо числа. Посмотрю контекст и поправлю.',
         createdAt: now - 85_000,
         providerId: 'smartapi',
-        model: 'claude-sonnet-4-5',
+        model: 'claude-opus-5-5',
         toolCalls: [tool2]
       },
       {
@@ -155,7 +155,7 @@ function demoChat(): Chat {
         content: 'Поправил тип и заодно вынес обработчик в отдельную функцию. Пересобираю.',
         createdAt: now - 55_000,
         providerId: 'smartapi',
-        model: 'claude-sonnet-4-5',
+        model: 'claude-opus-5-5',
         toolCalls: [tool3]
       },
       {
@@ -164,7 +164,7 @@ function demoChat(): Chat {
         content: 'Готово. Сборка проходит, ошибка TS2322 ушла. Изменения:\n\n- `src/components/App.tsx` — исправлен тип в `onClick`;\n- обработчик вынесен в `handleClick`.\n\nПроверил командой `npm run build` — exit code 0.',
         createdAt: now - 50_000,
         providerId: 'smartapi',
-        model: 'claude-sonnet-4-5'
+        model: 'claude-opus-5-5'
       }
     ]
   }
@@ -386,7 +386,7 @@ export function createMockApi(): FemboyApi {
     },
     async appInfo() {
       return {
-        version: '1.0.0',
+        version: '1.0.1',
         userData: 'C:\\Users\\user\\AppData\\Roaming\\FemboyCode',
         packaged: false
       }

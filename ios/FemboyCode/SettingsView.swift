@@ -285,7 +285,7 @@ struct SettingsView: View {
                 .font(.system(size: 22, weight: .heavy, design: .rounded))
                 .foregroundStyle(Theme.titleGradient)
 
-            Text("v1.0.0 · iOS")
+            Text("v1.0.1 · iOS")
                 .font(.system(size: 10))
                 .foregroundStyle(Theme.muted2)
 

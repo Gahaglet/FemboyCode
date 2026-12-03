@@ -8,8 +8,8 @@ export const PROVIDERS: ProviderMeta[] = [
     kind: 'openai',
     defaultBaseUrl: 'https://api.smartapi.pro/v1',
     keyRequired: true,
-    description: 'Единый API: Claude, GPT, Gemini, DeepSeek, MiniMax и другие модели.',
-    presetModels: [],
+    description: 'Единый API: Claude 5.5, GPT-6.2, Gemini 4, DeepSeek V4.1, Grok 4.7 и другие модели.',
+    presetModels: ['claude-opus-5-5', 'gpt-6.2-astra', 'gemini-4-carbon', 'deepseek-v4.1-flash', 'grok-4.7'],
     color: '#ff7ab8',
     hint: 'Ключ начинается с sk-. После вставки нажми «Загрузить модели».'
   },
@@ -21,7 +21,7 @@ export const PROVIDERS: ProviderMeta[] = [
     defaultBaseUrl: 'https://api.openai.com/v1',
     keyRequired: true,
     description: 'Прямой доступ к GPT-моделям OpenAI.',
-    presetModels: ['gpt-5.1', 'gpt-5-mini', 'gpt-4.1'],
+    presetModels: ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-sol'],
     color: '#7ee787'
   },
   {
@@ -31,8 +31,8 @@ export const PROVIDERS: ProviderMeta[] = [
     kind: 'anthropic',
     defaultBaseUrl: 'https://api.anthropic.com/v1',
     keyRequired: true,
-    description: 'Claude Sonnet, Opus и Haiku напрямую через Anthropic API.',
-    presetModels: ['claude-sonnet-4-5-20250929', 'claude-opus-4-1-20250805', 'claude-haiku-4-5-20251001'],
+    description: 'Claude Opus, Sonnet и Haiku 5.5 напрямую через Anthropic API.',
+    presetModels: ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'],
     color: '#e8a87c'
   },
   {
@@ -42,8 +42,8 @@ export const PROVIDERS: ProviderMeta[] = [
     kind: 'gemini',
     defaultBaseUrl: 'https://generativelanguage.googleapis.com/v1beta',
     keyRequired: true,
-    description: 'Gemini через Google AI Studio. У бесплатного тарифа есть лимиты.',
-    presetModels: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
+    description: 'Gemini 4 Carbon, Neon и Hydrogen через Google AI Studio. У бесплатного тарифа есть лимиты.',
+    presetModels: ['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-3.8-flash'],
     color: '#8ab4f8',
     hint: 'Ключ можно создать бесплатно в Google AI Studio.'
   },
@@ -55,7 +55,7 @@ export const PROVIDERS: ProviderMeta[] = [
     defaultBaseUrl: 'https://openrouter.ai/api/v1',
     keyRequired: true,
     description: 'Сотни моделей через один ключ, включая бесплатные.',
-    presetModels: ['anthropic/claude-sonnet-4.5', 'openai/gpt-5.1', 'google/gemini-3-pro-preview'],
+    presetModels: ['anthropic/claude-opus-5.5', 'openai/gpt-6.2-astra', 'google/gemini-4-carbon', 'deepseek/deepseek-v4.1-flash'],
     color: '#b392f0'
   },
   {
@@ -65,8 +65,8 @@ export const PROVIDERS: ProviderMeta[] = [
     kind: 'openai',
     defaultBaseUrl: 'https://api.deepseek.com/v1',
     keyRequired: true,
-    description: 'DeepSeek Chat и Reasoner — дешёвые и мощные модели.',
-    presetModels: ['deepseek-chat', 'deepseek-reasoner'],
+    description: 'DeepSeek V4.1 Flash и V4 Pro — 1M контекста, дешёвые и мощные модели.',
+    presetModels: ['deepseek-flash', 'deepseek-v4-pro'],
     color: '#79c0ff'
   },
   {
@@ -76,8 +76,8 @@ export const PROVIDERS: ProviderMeta[] = [
     kind: 'openai',
     defaultBaseUrl: 'https://opencode.ai/zen/v1',
     keyRequired: true,
-    description: 'Модели OpenCode Zen. У сервиса бывают бесплатные модели для кодинга.',
-    presetModels: ['grok-code', 'code-supernova', 'big-pickle'],
+    description: 'Claude 5.5, GPT-6.2, Gemini 4 и бесплатные модели для кодинга.',
+    presetModels: ['deepseek-v4.1-flash-free', 'mimo-v2.6-flash-free', 'big-pickle', 'seaglass-alpha-free', 'claude-opus-5-5'],
     color: '#f0b072',
     hint: 'Ключ OpenCode Zen: opencode.ai/auth. Бесплатные модели видны в списке /models.'
   },
@@ -88,8 +88,8 @@ export const PROVIDERS: ProviderMeta[] = [
     kind: 'openai',
     defaultBaseUrl: 'https://text.pollinations.ai/openai',
     keyRequired: false,
-    description: 'Бесплатный OpenAI-совместимый шлюз без ключа. Медленный, но бесплатный.',
-    presetModels: ['openai', 'openai-fast', 'mistral', 'qwen-coder'],
+    description: 'Бесплатный OpenAI-совместимый шлюз без ключа. Сейчас доступна модель openai-fast.',
+    presetModels: ['openai-fast', 'openai'],
     color: '#f7d774'
   },
   {
@@ -100,9 +100,9 @@ export const PROVIDERS: ProviderMeta[] = [
     defaultBaseUrl: 'http://127.0.0.1:11434/v1',
     keyRequired: false,
     description: 'Локальные модели на твоём ПК. Полностью бесплатно и без интернета.',
-    presetModels: ['llama3.2', 'qwen2.5-coder', 'deepseek-r1'],
+    presetModels: ['qwen3.8', 'gemma4', 'glm-5.4', 'nemotron-3.5-lightning'],
     color: '#a6e3a1',
-    hint: 'Сначала запусти Ollama и скачай модель: ollama pull qwen2.5-coder.'
+    hint: 'Сначала запусти Ollama и скачай модель: ollama pull qwen3.8.'
   },
   {
     id: 'custom',

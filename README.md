@@ -37,9 +37,9 @@ FemboyCode — это чат с ИИ и автономный агент для W
 
 | Файл | Платформа | Описание |
 | --- | --- | --- |
-| `FemboyCode-Setup-1.0.0.exe` | Windows x64 | Установщик (NSIS), создаёт ярлыки |
-| `FemboyCode-Portable-1.0.0.exe` | Windows x64 | Портативная версия |
-| `FemboyCode-1.0.0-unsigned.ipa` | iOS 17+ | Неподписанный IPA для sideload |
+| `FemboyCode-Setup-1.0.1.exe` | Windows x64 | Установщик (NSIS), создаёт ярлыки |
+| `FemboyCode-Portable-1.0.1.exe` | Windows x64 | Портативная версия |
+| `FemboyCode-1.0.1-unsigned.ipa` | iOS 17+ | Неподписанный IPA для sideload |
 
 > Сборки не подписаны. Windows SmartScreen может показать предупреждение — это нормально для
 > open-source проекта без платного сертификата. IPA нужно подписать самостоятельно через
@@ -59,16 +59,19 @@ FemboyCode — это чат с ИИ и автономный агент для W
 
 | Провайдер | Ключ | Base URL | Пример модели |
 | --- | --- | --- | --- |
-| SmartAPI | нужен | `https://api.smartapi.pro/v1` | `claude-sonnet-4-5` |
-| OpenAI | нужен | `https://api.openai.com/v1` | `gpt-5.1` |
-| Anthropic Claude | нужен | `https://api.anthropic.com/v1` | `claude-sonnet-4-5-20250929` |
-| Google Gemini | нужен | `https://generativelanguage.googleapis.com/v1beta` | `gemini-2.5-flash` |
-| OpenRouter | нужен | `https://openrouter.ai/api/v1` | `anthropic/claude-sonnet-4.5` |
-| DeepSeek | нужен | `https://api.deepseek.com/v1` | `deepseek-chat` |
-| OpenCode Zen | нужен | `https://opencode.ai/zen/v1` | `grok-code` |
-| Pollinations | не нужен | `https://text.pollinations.ai/openai` | `openai` |
-| Ollama | не нужен | `http://127.0.0.1:11434/v1` | `qwen2.5-coder` |
+| SmartAPI | нужен | `https://api.smartapi.pro/v1` | `claude-opus-5-5` |
+| OpenAI | нужен | `https://api.openai.com/v1` | `gpt-6.2-astra` |
+| Anthropic Claude | нужен | `https://api.anthropic.com/v1` | `claude-opus-5-5` |
+| Google Gemini | нужен | `https://generativelanguage.googleapis.com/v1beta` | `gemini-4-carbon` |
+| OpenRouter | нужен | `https://openrouter.ai/api/v1` | `anthropic/claude-opus-5.5` |
+| DeepSeek | нужен | `https://api.deepseek.com/v1` | `deepseek-flash` |
+| OpenCode Zen | нужен | `https://opencode.ai/zen/v1` | `deepseek-v4.1-flash-free` |
+| Pollinations | не нужен | `https://text.pollinations.ai/openai` | `openai-fast` |
+| Ollama | не нужен | `http://127.0.0.1:11434/v1` | `qwen3.8` |
 | Свой endpoint | по желанию | любой `/v1` | любая модель |
+
+Актуальные пресеты: GPT-6.2 Astra/Sol, Claude Opus/Sonnet/Haiku 5.5, Gemini 4 Carbon/Neon/Hydrogen,
+DeepSeek V4.1 Flash / V4 Pro, Grok 4.7, Qwen 4 Max, GLM-5.4 и бесплатные модели OpenCode Zen.
 
 Список моделей подтягивается кнопкой «Загрузить модели» через `/models`. Если провайдер не
 поддерживает этот endpoint, модель можно вписать вручную.
@@ -88,8 +91,8 @@ npm run dist     # NSIS + portable в release/
 
 Готовые файлы появятся в `release/`:
 
-- `FemboyCode-Setup-1.0.0.exe`
-- `FemboyCode-Portable-1.0.0.exe`
+- `FemboyCode-Setup-1.0.1.exe`
+- `FemboyCode-Portable-1.0.1.exe`
 
 ### iOS
 

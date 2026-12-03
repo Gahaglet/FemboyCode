@@ -50,13 +50,13 @@ jobs:
           mkdir -p build/Payload
           cp -R build/FemboyCode.xcarchive/Products/Applications/FemboyCode.app build/Payload/
           cd build
-          zip -qry FemboyCode-1.0.0-unsigned.ipa Payload
-          ls -lh FemboyCode-1.0.0-unsigned.ipa
+          zip -qry FemboyCode-1.0.1-unsigned.ipa Payload
+          ls -lh FemboyCode-1.0.1-unsigned.ipa
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
           name: FemboyCode-iOS-IPA
-          path: ios/build/FemboyCode-1.0.0-unsigned.ipa
+          path: ios/build/FemboyCode-1.0.1-unsigned.ipa
           if-no-files-found: error
           retention-days: 30
